@@ -4,6 +4,11 @@ import random
 
 app = Flask(__name__)
 
+@app.after_request
+def permitir_geolocalizacion(response):
+    response.headers['Permissions-Policy'] = 'geolocation=(self)'
+    return response
+
 def ajustar_a_calle_real(lat, lon):
     url = f"http://router.project-osrm.org/nearest/v1/driving/{lon},{lat}"
     try:
@@ -145,4 +150,4 @@ def monitorear_ruta():
     return jsonify({"error": "No se encontró ruta accesible sobre las calles."}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(host='0.0.0.0', port=5000)
